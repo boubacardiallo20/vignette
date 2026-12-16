@@ -9,24 +9,28 @@ import android.widget.Toast;
 
 import java.io.IOException;
 
-/** La photo en plein écran. Un appui la ferme. */
+/** La photo en plein écran. Un appui la ferme, un bouton la retire du widget. */
 public class ViewerActivity extends Activity {
     private static final double MAX_PIXELS = 2400 * 1800;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        ImageView view = new ImageView(this);
-        view.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        view.setContentDescription(getString(R.string.photo));
+        setContentView(R.layout.activity_viewer);
+        ImageView view = findViewById(R.id.full_photo);
         view.setOnClickListener(v -> finish());
-        setContentView(view);
 
         Uri uri = getIntent().getData();
         if (uri == null) {
             finish();
             return;
         }
+        findViewById(R.id.hide).setOnClickListener(v -> {
+            PhotoStore.show(this, PhotoStore.key(uri), false);
+            PhotoWidget.refreshAll(this);
+            Toast.makeText(this, R.string.hidden, Toast.LENGTH_LONG).show();
+            finish();
+        });
         new Thread(() -> {
             try {
                 Bitmap bitmap = PhotoStore.load(this, uri, MAX_PIXELS);

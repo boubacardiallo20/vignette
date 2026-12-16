@@ -1,6 +1,7 @@
 package fr.vignette.photos;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
@@ -8,10 +9,14 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.DocumentsContract;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
-/** Choix du dossier et ajout du widget. */
+import java.util.List;
+
+/** Les dossiers, le choix des photos et l'ajout du widget. */
 public class MainActivity extends Activity {
     private static final int REQUEST_FOLDER = 1;
 
@@ -20,9 +25,10 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         setContentView(R.layout.activity_main);
         findViewById(R.id.choose).setOnClickListener(v -> chooseFolder());
+        findViewById(R.id.pick).setOnClickListener(v -> startActivity(new Intent(this, PickActivity.class)));
         findViewById(R.id.pin).setOnClickListener(v -> pinWidget());
         findViewById(R.id.refresh).setOnClickListener(v -> PhotoWidget.refreshAll(this));
-        showFolder();
+        showFolders();
     }
 
     private void chooseFolder() {
@@ -31,7 +37,7 @@ public class MainActivity extends Activity {
         try {
             startActivityForResult(intent, REQUEST_FOLDER);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.folder_none, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.no_file_app, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -40,17 +46,29 @@ public class MainActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (request != REQUEST_FOLDER || result != RESULT_OK || data == null || data.getData() == null) return;
         Uri tree = data.getData();
-        Uri old = PhotoStore.folder(this);
         getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        if (old != null && !old.equals(tree)) {
-            try {
-                getContentResolver().releasePersistableUriPermission(old, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            } catch (SecurityException e) {
-                // l'accès avait déjà été retiré
-            }
+        PhotoStore.addFolder(this, tree);
+        showFolders();
+        PhotoWidget.refreshAll(this);
+    }
+
+    private void askToRemove(Uri tree) {
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.remove_title, name(tree)))
+                .setMessage(R.string.remove_message)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.remove, (dialog, which) -> remove(tree))
+                .show();
+    }
+
+    private void remove(Uri tree) {
+        PhotoStore.removeFolder(this, tree);
+        try {
+            getContentResolver().releasePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } catch (SecurityException e) {
+            // l'accès avait déjà été retiré
         }
-        PhotoStore.setFolder(this, tree);
-        showFolder();
+        showFolders();
         PhotoWidget.refreshAll(this);
     }
 
@@ -62,14 +80,27 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void showFolder() {
-        Uri tree = PhotoStore.folder(this);
-        TextView view = findViewById(R.id.folder);
-        if (tree == null) {
-            view.setText(R.string.folder_none);
-        } else {
-            String id = DocumentsContract.getTreeDocumentId(tree); // par exemple « primary:DCIM/Camera »
-            view.setText(getString(R.string.folder_chosen, id.substring(id.indexOf(':') + 1)));
+    private void showFolders() {
+        List<Uri> folders = PhotoStore.folders(this);
+        ViewGroup list = findViewById(R.id.folders);
+        list.removeAllViews();
+        for (Uri tree : folders) {
+            View row = getLayoutInflater().inflate(R.layout.folder_row, list, false);
+            TextView name = row.findViewById(R.id.folder_name);
+            name.setText(name(tree));
+            View remove = row.findViewById(R.id.folder_remove);
+            remove.setContentDescription(getString(R.string.remove_named, name(tree)));
+            remove.setOnClickListener(v -> askToRemove(tree));
+            list.addView(row);
         }
+        findViewById(R.id.no_folder).setVisibility(folders.isEmpty() ? View.VISIBLE : View.GONE);
+        findViewById(R.id.pick).setEnabled(!folders.isEmpty());
+    }
+
+    /** « DCIM/Camera » pour « primary:DCIM/Camera ». */
+    private static String name(Uri tree) {
+        String id = DocumentsContract.getTreeDocumentId(tree);
+        String path = id.substring(id.indexOf(':') + 1);
+        return path.isEmpty() ? id : path;
     }
 }

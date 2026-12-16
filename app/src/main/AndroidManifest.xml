@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Aucune permission : ni Internet, ni accès général aux photos. L'application ne lit que le dossier choisi. -->
+<!-- Aucune permission : ni Internet, ni accès général aux photos. L'application ne lit que les dossiers choisis. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
@@ -17,6 +17,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".PickActivity"
+            android:exported="false"
+            android:label="@string/pick_photos" />
 
         <activity
             android:name=".ViewerActivity"

@@ -14,6 +14,8 @@ import android.widget.RemoteViews;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Cinq photos en fondu, renouvelées toutes les 30 minutes environ ou d'un appui. */
 public class PhotoWidget extends AppWidgetProvider {
@@ -22,6 +24,8 @@ public class PhotoWidget extends AppWidgetProvider {
     private static final int PHOTOS = 5;
     private static final int MAX_TRIES = 15;
     private static final double MAX_PIXELS = 720 * 540;
+    // Une mise à jour à la fois : une ancienne ne doit pas remettre des photos retirées entre-temps.
+    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
 
     /** Demande de nouvelles photos à tous les widgets posés. */
     static void refreshAll(Context context) {
@@ -46,7 +50,7 @@ public class PhotoWidget extends AppWidgetProvider {
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
         if (ids.length == 0) return;
         BroadcastReceiver.PendingResult result = goAsync();
-        new Thread(() -> {
+        WORKER.execute(() -> {
             try {
                 manager.updateAppWidget(ids, build(context));
             } catch (RuntimeException e) {
@@ -54,11 +58,11 @@ public class PhotoWidget extends AppWidgetProvider {
             } finally {
                 if (result != null) result.finish();
             }
-        }).start();
+        });
     }
 
     private static RemoteViews build(Context context) {
-        if (PhotoStore.folder(context) == null) return message(context, R.string.widget_choose);
+        if (PhotoStore.folders(context).isEmpty()) return message(context, R.string.widget_choose);
 
         // Android limite la mémoire des images d'un widget à 1,5 fois l'écran : on reste à 1,2 pour toutes.
         DisplayMetrics screen = context.getResources().getDisplayMetrics();
