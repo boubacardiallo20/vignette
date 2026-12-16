@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Réveil Radio</string>
+    <string name="widget_description">La prochaine écoute, et la radio d\'un appui.</string>
+    <string name="listen">Écouter maintenant</string>
+    <string name="stop">Arrêter</string>
+    <string name="enabled">Réveil actif</string>
+    <string name="station">Station</string>
+    <string name="duration">La radio s\'arrête après</string>
+    <string name="alarm_volume">Volume du réveil</string>
+    <string name="volume_low">Ce volume est très bas : vous risquez de ne pas entendre la radio.</string>
+    <string name="test">Essayer le réveil dans 1 minute</string>
+    <string name="test_set">La radio démarrera dans 1 minute. Vous pouvez verrouiller le téléphone.</string>
+    <string name="add_widget">Ajouter le widget</string>
+    <string name="add_by_hand">Appuyez longuement sur l\'écran d\'accueil, puis Widgets, puis Réveil Radio.</string>
+    <string name="allow_exact">Autoriser les alarmes précises</string>
+    <string name="battery">Éviter la mise en veille</string>
+    <string name="battery_message">Samsung peut mettre en veille une application peu utilisée, et le réveil ne sonnerait plus.\n\nDans l\'écran suivant, touchez Batterie, puis choisissez « Non restreinte ».</string>
+    <string name="open_settings">Ouvrir les réglages</string>
+    <string name="not_available">Cet écran n\'existe pas sur ce téléphone.</string>
+    <string name="next">Prochaine écoute : %1$s</string>
+    <string name="next_short">%1$s à %2$s</string>
+    <string name="off">Réveil désactivé</string>
+    <string name="no_day">Choisissez au moins un jour</string>
+    <string name="connecting">Connexion à %1$s…</string>
+    <string name="playing">%1$s en direct</string>
+    <string name="waiting">%1$s reprendra après l\'appel</string>
+    <string name="fallback">Radio injoignable : sonnerie de secours</string>
+    <string name="failed">%1$s ne répond pas. Vérifiez votre connexion.</string>
+    <string name="snooze">Dans 10 min</string>
+    <string name="channel_alarm">Réveil</string>
+    <string name="channel_listen">Écoute</string>
+    <string-array name="day_letters">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="duration_names">
+        <item>30 minutes</item>
+        <item>1 heure</item>
+        <item>2 heures</item>
+    </string-array>
+</resources>
