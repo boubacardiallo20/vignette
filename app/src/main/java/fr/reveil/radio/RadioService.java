@@ -224,7 +224,7 @@ public class RadioService extends Service {
             if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START) {
                 handler.removeCallbacks(timeout);
                 handler.postDelayed(timeout, STALL_TIMEOUT);
-            } else if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END || what == MediaPlayer.MEDIA_INFO_AUDIO_RENDERING_START) {
+            } else if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END) {
                 handler.removeCallbacks(timeout);
             }
             return false;
