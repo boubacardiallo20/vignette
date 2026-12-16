@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pastille</string>
+    <string name="widget_name">Pastille contact</string>
+    <string name="widget_description">Un contact WhatsApp et ses messages non lus.</string>
+    <string name="choose_short">Choisir</string>
+    <string name="status_off">Pastille compte vos messages WhatsApp non lus grâce aux notifications. Elle ne lit que celles de WhatsApp, n\'enregistre pas le texte des messages et n\'a pas accès à Internet.\n\nPour commencer, autorisez l\'accès aux notifications.</string>
+    <string name="status_on">L\'accès aux notifications est actif. Touchez une discussion pour créer son widget.</string>
+    <string name="status_choose">Touchez le contact à afficher dans ce widget.</string>
+    <string name="give_access">Autoriser les notifications</string>
+    <string name="blocked">Le réglage est bloqué ?</string>
+    <string name="blocked_message">Android bloque parfois ce réglage pour une application installée hors du Play Store.\n\n1. Essayez d\'abord « Autoriser les notifications ».\n2. Revenez ici et ouvrez les infos de l\'application.\n3. Touchez le menu ⋮ en haut, puis « Autoriser les paramètres restreints ».\n4. Recommencez l\'autorisation.</string>
+    <string name="app_info">Infos de l\'application</string>
+    <string name="chats">Discussions</string>
+    <string name="no_chat">Aucune discussion pour le moment. Elles apparaissent dès qu\'un message WhatsApp arrive. Vous pouvez aussi ajouter un contact tout de suite.</string>
+    <string name="add_contact">Ajouter un contact du téléphone</string>
+    <string name="add_widget">Ajouter le widget</string>
+    <string name="choose_photo">Choisir une photo</string>
+    <string name="reset">Remettre à zéro</string>
+    <string name="forget">Oublier cette discussion</string>
+    <string name="add_by_hand">Appuyez longuement sur l\'écran d\'accueil, puis Widgets, puis Pastille.</string>
+    <string name="photo_unreadable">Cette photo ne peut pas être ouverte.</string>
+    <string name="not_available">Cet écran n\'existe pas sur ce téléphone.</string>
+    <string name="no_whatsapp">WhatsApp n\'est pas installé.</string>
+    <string name="no_access">%1$s, accès aux notifications désactivé</string>
+    <string name="none_unread">%1$s, aucun message non lu</string>
+    <plurals name="unread">
+        <item quantity="one">%2$s, %1$d message non lu</item>
+        <item quantity="many">%2$s, %1$d messages non lus</item>
+        <item quantity="other">%2$s, %1$d messages non lus</item>
+    </plurals>
+</resources>
