@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vignette</string>
+    <string name="widget_name">Vignette photo</string>
+    <string name="widget_description">Vos photos défilent sur l\'écran d\'accueil.</string>
+    <string name="widget_choose">Choisir un dossier de photos</string>
+    <string name="widget_no_photo">Aucune photo lisible dans ce dossier</string>
+    <string name="intro">Choisissez un dossier de photos, puis ajoutez le widget. Vos photos restent sur ce téléphone : l\'application n\'a pas accès à Internet.</string>
+    <string name="folder_none">Aucun dossier choisi</string>
+    <string name="folder_chosen">Dossier : %1$s</string>
+    <string name="choose_folder">Choisir le dossier</string>
+    <string name="add_widget">Ajouter le widget</string>
+    <string name="add_by_hand">Appuyez longuement sur l\'écran d\'accueil, puis Widgets, puis Vignette.</string>
+    <string name="shuffle">Nouvelles photos</string>
+    <string name="photo_unreadable">Cette photo ne peut pas être ouverte.</string>
+    <string name="photo">Photo</string>
+    <plurals name="years_ago">
+        <item quantity="one">Il y a %1$d an</item>
+        <item quantity="many">Il y a %1$d ans</item>
+        <item quantity="other">Il y a %1$d ans</item>
+    </plurals>
+</resources>
