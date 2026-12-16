@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Carnet vocal</string>
+    <string name="widget_description">Un appui sur un livre, et vous dictez votre idée.</string>
+    <string name="intro">Ajoutez vos livres, puis le widget. Un appui sur un livre du widget lance l\'enregistrement. Vos notes restent sur ce téléphone.</string>
+    <string name="default_book">Idées en vrac</string>
+    <string name="add_book">Ajouter un livre</string>
+    <string name="book_name">Titre du livre</string>
+    <string name="rename">Renommer</string>
+    <string name="remove_book">Supprimer le livre</string>
+    <string name="remove_book_title">Supprimer « %1$s » ?</string>
+    <string name="remove_book_message">Ses notes ne sont pas perdues : elles passent dans « %1$s ».</string>
+    <string name="all_notes">Toutes les notes par date</string>
+    <string name="add_widget">Ajouter le widget</string>
+    <string name="add_by_hand">Appuyez longuement sur l\'écran d\'accueil, puis Widgets, puis Carnet vocal.</string>
+    <string name="backup_hint">Désinstaller l\'application efface les notes. Sauvegardez-les de temps en temps, par exemple dans Drive.</string>
+    <string name="export">Sauvegarder les notes</string>
+    <string name="restore">Restaurer une sauvegarde</string>
+    <string name="export_busy">Sauvegarde en cours…</string>
+    <string name="export_failed">La sauvegarde a échoué. Vos notes sont toujours dans l\'application.</string>
+    <string name="restore_busy">Restauration en cours…</string>
+    <string name="restore_failed">Ce fichier n\'est pas une sauvegarde lisible de Carnet vocal.</string>
+    <string name="not_available">Cet écran n\'existe pas sur ce téléphone.</string>
+    <string name="recording">Enregistrement</string>
+    <string name="record">Enregistrer une idée</string>
+    <string name="record_for">Enregistrer une idée pour %1$s</string>
+    <string name="more">Plus d\'options</string>
+    <string name="more_for">Options de %1$s</string>
+    <string name="stop">Terminer</string>
+    <string name="discard">Ne pas garder</string>
+    <string name="discard_title">Effacer cet enregistrement ?</string>
+    <string name="erase">Effacer</string>
+    <string name="saved">Idée enregistrée dans « %1$s »</string>
+    <string name="too_short">Rien n\'a été enregistré.</string>
+    <string name="mic_error">Le micro n\'est pas disponible. Une autre application l\'utilise peut-être.</string>
+    <string name="mic_title">Le micro est nécessaire</string>
+    <string name="mic_message">Autorisez le micro dans les réglages de Carnet vocal, rubrique Autorisations, pour dicter vos idées.</string>
+    <string name="settings">Réglages</string>
+    <string name="no_note">Aucune note pour le moment</string>
+    <string name="voice_note">Note vocale</string>
+    <string name="play">Écouter</string>
+    <string name="pause">Pause</string>
+    <string name="unreadable">Cet enregistrement ne peut pas être lu.</string>
+    <string name="write_text">Écrire un texte</string>
+    <string name="move">Changer de livre</string>
+    <string name="delete">Supprimer la note</string>
+    <string name="delete_title">Supprimer cette note ?</string>
+    <string name="delete_message">L\'enregistrement sera effacé définitivement.</string>
+    <string name="today">Aujourd\'hui</string>
+    <string name="yesterday">Hier</string>
+    <string name="save">Enregistrer</string>
+    <plurals name="notes">
+        <item quantity="one">%1$d note</item>
+        <item quantity="many">%1$d notes</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="exported">
+        <item quantity="one">%1$d note sauvegardée</item>
+        <item quantity="many">%1$d notes sauvegardées</item>
+        <item quantity="other">%1$d notes sauvegardées</item>
+    </plurals>
+    <plurals name="restored">
+        <item quantity="one">%1$d note ajoutée</item>
+        <item quantity="many">%1$d notes ajoutées</item>
+        <item quantity="other">%1$d notes ajoutées</item>
+    </plurals>
+</resources>
