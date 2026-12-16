@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="day_top">#1F6FB5</color>
+    <color name="day_bottom">#155083</color>
+    <color name="night_top">#1C1F4A</color>
+    <color name="night_bottom">#322A63</color>
+    <color name="grey_top">#4A6075</color>
+    <color name="grey_bottom">#33475A</color>
+    <color name="soft">#DDE8F3</color>
+</resources>
